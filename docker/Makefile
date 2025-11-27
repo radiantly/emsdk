@@ -3,6 +3,7 @@
 # Emscripten version to build: Should match the version that has been already released.
 # i.e.:  1.39.18
 version =
+tag =
 alias =
 only_alias =
 
@@ -31,5 +32,5 @@ ifdef alias
 endif
 
 push-multiplatform: .TEST
-	docker manifest create ${image_name}:${version} $(foreach platform,x64 arm64,--amend ${image_name}:${version}-$(platform))
-	docker manifest push ${image_name}:${version}
+	docker manifest create ${image_name}:${tag} $(foreach platform,x64 arm64,--amend ${image_name}:${version}-$(platform))
+	docker manifest push ${image_name}:${tag}
