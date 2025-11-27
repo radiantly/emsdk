@@ -6,7 +6,7 @@ version =
 alias =
 only_alias =
 
-image_name ?= emscripten/emsdk
+image_name ?= radiantly/emsdk
 
 .TEST:
 ifndef version
@@ -31,5 +31,5 @@ ifdef alias
 endif
 
 push-multiplatform: .TEST
-	docker manifest create ${image_name}:${version} $(foreach platform,x64 arm64,--amend ${image_name}:${version}-$(platform))
-	docker manifest push ${image_name}:${version}
+	docker manifest create ${image_name}:${alias} $(foreach platform,x64 arm64,--amend ${image_name}:${version}-$(platform))
+	docker manifest push ${image_name}:${alias}
